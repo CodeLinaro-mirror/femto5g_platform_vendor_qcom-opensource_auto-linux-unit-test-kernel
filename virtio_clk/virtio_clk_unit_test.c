@@ -81,7 +81,6 @@ static struct virtio_clk_ctx clk_test_ctx = {
 		"unit_test_clk_40",
 		"unit_test_clk_41",
 		"unit_test_clk_42",
-		"unit_test_clk_43",
 		"unit_test_clk_44",
 		"unit_test_clk_45",
 		"unit_test_clk_46",
@@ -93,7 +92,7 @@ static struct virtio_clk_ctx clk_test_ctx = {
 		"unit_test_clk_52",
 	},
 	.reset_controller_consumer_id = {
-		"unit_test_reset_controller_1",
+		"unit_test_reset_controller_2",
 		"unit_test_reset_controller_7",
 	},
 	.invalide_consumer_id = { "gcc_gpu_cfg_ahb_clk", "mmssnoc_axi_clk", "apb_pclk", "\028", (char*) 0 },
@@ -290,8 +289,8 @@ TEST(clock_handler, Test_clk_set_flags)
 		tlog(T_INFO, "Clock name[%d] = %s", i, flags_clk[i]);
 		clk_ut = clk_get(dev_ut, flags_clk[i]);
 		if (!IS_ERR_OR_NULL(clk_ut)) {
-			EXPECT_INT_EQ(-1, clk_set_flags(clk_ut, CLKFLAG_NORETAIN_MEM));
-			EXPECT_INT_EQ(-1, clk_set_flags(clk_ut, CLKFLAG_NORETAIN_PERIPH));
+			EXPECT_INT_EQ(0, clk_set_flags(clk_ut, CLKFLAG_NORETAIN_MEM));
+			EXPECT_INT_EQ(0, clk_set_flags(clk_ut, CLKFLAG_NORETAIN_PERIPH));
 			clk_put(clk_ut);
 		} else {
 			tlog(T_INFO, "Clock %s get failed\n", clk_test_ctx.clk_consumer_id[i]);
