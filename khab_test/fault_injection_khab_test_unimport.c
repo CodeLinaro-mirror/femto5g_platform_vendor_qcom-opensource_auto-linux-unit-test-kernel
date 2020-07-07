@@ -49,18 +49,11 @@ TEST(hab_handler, Test_habmm_unimport)
 	tlog(T_INFO, "fault injection Test_habmm_unimport  testing:\n");
 	unimport_r = habmm_unimport(handle, export_id, (void *)size_page, 0);
 	tlog(T_INFO, "fault injection Test_habmm_unimport  testing flag is 0 the return value unimport_r=%d export_id=%d \n", unimport_r, export_id);
-	EXPECT_INT_EQ(0, unimport_r);
-	if (open_r < 0)
-	{
-		goto err1;
-	}
+	EXPECT_INT_LT(unimport_r, 0);
 
 	habmm_socket_close(handle);
 	return;
-err1:
-	terr("fault injection for Test_habmm_export_fault_injection failed\n");
 
-	return;
 err:
 	terr("Can't open the mmid socket\n");
 	return;

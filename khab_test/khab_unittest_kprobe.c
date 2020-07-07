@@ -33,15 +33,15 @@ struct probe_point {
 static const struct probe_point probe_lists[] = {
 	{ "hab_vchan_open", 0x148, 0, 0 },
 	{ "hab_mem_export", 0x38, 22, 0 },
-	{ "hab_mem_import", 0x30, 22, 0 },
-	{ "hab_mem_unimport", 0x30, 22,0 },
+	{ "hab_mem_import", 0x34, 22, 0 },
+	{ "hab_mem_unimport", 0x38, 22,0 },
 	{ "hab_mem_unexport", 0x30, 22, 0 },
 };
 /*
  * insmod  khab_unittest_kprobe.ko   symbol=hab_vchan_open     offset=0x148
  * insmod  khab_unittest_kprobe.ko   symbol=hab_mem_export     offset=0x38
- * insmod  khab_unittest_kprobe.ko   symbol=hab_mem_import     offset=0x30
- * insmod  khab_unittest_kprobe.ko   symbol=hab_mem_unimport   offset=0x30
+ * insmod  khab_unittest_kprobe.ko   symbol=hab_mem_import     offset=0x34
+ * insmod  khab_unittest_kprobe.ko   symbol=hab_mem_unimport   offset=0x38
  * insmod  khab_unittest_kprobe.ko   symbol=hab_mem_unexport   offset=0x30
  */
 static int kp_index, kp2_index;

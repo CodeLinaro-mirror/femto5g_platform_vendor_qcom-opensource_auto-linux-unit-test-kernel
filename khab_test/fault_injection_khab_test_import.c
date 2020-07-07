@@ -43,17 +43,11 @@ TEST(hab_handler, Test_habmm_import)
 	tlog(T_INFO, "fault injection Test_habmm_import  testing : size_bytes is 4096 and flag is 0x00000001\n");
 	import_r = habmm_import(handle, (void **)&size_page, 4096, export_id, 0x00000001);
 	tlog(T_INFO, "fault injection Test_habmm_import  testing size_bytes is 4096 and flag is 0x00000001 the return value import_r=%d export_id=%d \n", import_r, export_id);
-	EXPECT_INT_EQ(0, import_r);
-	if (open_r < 0)
-	{
-		goto err1;
-	}
+	EXPECT_INT_LT(import_r, 0);
 
 	habmm_socket_close(handle);
 	return;
-err1:
-	terr("fault injection for Test_habmm_export_fault_injection failed\n");
-	return;
+
 err:
 	terr("Can't open the mmid socket\n");
 	return;
