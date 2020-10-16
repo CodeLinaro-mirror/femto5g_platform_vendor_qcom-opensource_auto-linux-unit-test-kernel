@@ -26,13 +26,12 @@ TEST(hab_handler, Test_habmm_socket_open)
 	tlog(T_INFO, "fault injection Test_habmm_socket_open  testing begin: valid mmid is 601\n");
 	open_r = habmm_socket_open(&handle, 601, 0, 0);
 	tlog(T_INFO, "fault injection habmm_socket_open fault injection  testing the return value open_r=%d  handle=0x%x\n", open_r, handle);
-	EXPECT_INT_EQ(0, open_r);
-	if (open_r < 0)
-	{
-		goto err;
-	}
+	EXPECT_INT_LT(open_r, 0);
 
-	habmm_socket_close(handle);
+	if(open_r == 0)
+	{
+		habmm_socket_close(handle);
+	}
 	return;
 err:
 	terr("fault injection for Test_habmm_socket_open failed\n");
